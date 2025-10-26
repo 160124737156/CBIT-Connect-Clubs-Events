@@ -8,10 +8,12 @@ import { Card } from '@/components/ui/card';
 import { ArrowLeft, Lock, User } from 'lucide-react';
 import { toast } from 'sonner';
 import cbitLogo from '@/assets/cbit-logo.jpg';
-
 const AdminLogin = () => {
   const navigate = useNavigate();
-  const { login, isAdmin } = useApp();
+  const {
+    login,
+    isAdmin
+  } = useApp();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -21,32 +23,26 @@ const AdminLogin = () => {
     navigate('/admin/dashboard');
     return null;
   }
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
     // Simulate a small delay for better UX
-    await new Promise((resolve) => setTimeout(resolve, 500));
-
+    await new Promise(resolve => setTimeout(resolve, 500));
     const success = login(username, password);
-
     if (success) {
       toast.success('Login successful!', {
-        description: 'Redirecting to dashboard...',
+        description: 'Redirecting to dashboard...'
       });
       navigate('/admin/dashboard');
     } else {
       toast.error('Login failed', {
-        description: 'Invalid credentials. Try username: admin, password: admin123',
+        description: 'Invalid credentials. Try username: admin, password: admin123'
       });
     }
-
     setLoading(false);
   };
-
-  return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+  return <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <Link to="/">
           <Button variant="ghost" size="sm" className="mb-6">
@@ -59,7 +55,7 @@ const AdminLogin = () => {
           <div className="text-center mb-8">
             {/* College Logo */}
             <div className="flex justify-center mb-4">
-              <img src={cbitLogo} alt="CBIT Logo" className="h-20 w-20 object-contain" />
+              
             </div>
             <h1 className="text-3xl font-bold text-foreground mb-2">Admin Login</h1>
             <p className="text-muted-foreground">Sign in to manage clubs and events</p>
@@ -70,15 +66,7 @@ const AdminLogin = () => {
               <Label htmlFor="username">Username</Label>
               <div className="relative">
                 <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <Input
-                  id="username"
-                  type="text"
-                  required
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Enter your username"
-                  className="pl-10"
-                />
+                <Input id="username" type="text" required value={username} onChange={e => setUsername(e.target.value)} placeholder="Enter your username" className="pl-10" />
               </div>
             </div>
 
@@ -86,23 +74,11 @@ const AdminLogin = () => {
               <Label htmlFor="password">Password</Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <Input
-                  id="password"
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  className="pl-10"
-                />
+                <Input id="password" type="password" required value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter your password" className="pl-10" />
               </div>
             </div>
 
-            <Button
-              type="submit"
-              className="w-full bg-primary hover:bg-primary-dark"
-              disabled={loading}
-            >
+            <Button type="submit" className="w-full bg-primary hover:bg-primary-dark" disabled={loading}>
               {loading ? 'Signing in...' : 'Sign In'}
             </Button>
 
@@ -114,8 +90,6 @@ const AdminLogin = () => {
           </form>
         </Card>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default AdminLogin;
