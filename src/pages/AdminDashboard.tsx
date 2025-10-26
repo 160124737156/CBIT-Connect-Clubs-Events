@@ -10,8 +10,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Switch } from '@/components/ui/switch';
-import { ArrowLeft, Plus, Users, Calendar, Briefcase, FileText, Award } from 'lucide-react';
+import { ArrowLeft, Plus, Users, Calendar, Briefcase, FileText, Award, Settings, ClipboardCheck } from 'lucide-react';
 import { toast } from 'sonner';
+import ManageEvents from '@/components/ManageEvents';
+import TakeAttendance from '@/components/TakeAttendance';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -123,7 +125,7 @@ const AdminDashboard = () => {
       {/* Content */}
       <div className="container mx-auto max-w-6xl px-4 py-8">
         <Tabs defaultValue="events" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+          <TabsList className="grid w-full grid-cols-3 md:grid-cols-6 gap-2">
             <TabsTrigger value="events">
               <Calendar className="w-4 h-4 mr-2" />
               Add Event
@@ -131,6 +133,14 @@ const AdminDashboard = () => {
             <TabsTrigger value="recruitment">
               <Briefcase className="w-4 h-4 mr-2" />
               Add Recruitment
+            </TabsTrigger>
+            <TabsTrigger value="manage-events">
+              <Settings className="w-4 h-4 mr-2" />
+              Manage Events
+            </TabsTrigger>
+            <TabsTrigger value="attendance">
+              <ClipboardCheck className="w-4 h-4 mr-2" />
+              Attendance
             </TabsTrigger>
             <TabsTrigger value="applicants">
               <Users className="w-4 h-4 mr-2" />
@@ -342,6 +352,16 @@ const AdminDashboard = () => {
                 </Button>
               </form>
             </Card>
+          </TabsContent>
+
+          {/* Manage Events Tab - NEW */}
+          <TabsContent value="manage-events">
+            <ManageEvents />
+          </TabsContent>
+
+          {/* Take Attendance Tab - NEW */}
+          <TabsContent value="attendance">
+            <TakeAttendance />
           </TabsContent>
 
           {/* Applicants Tab */}

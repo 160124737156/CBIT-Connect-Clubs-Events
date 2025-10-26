@@ -8,12 +8,23 @@ interface ClubCardProps {
 }
 
 const ClubCard = ({ club }: ClubCardProps) => {
+  // Check if logo is a filename (image) or emoji
+  const isImageLogo = club.logo.includes('.jpg') || club.logo.includes('.png');
+  
   return (
     <Card className="group relative overflow-hidden bg-card hover:shadow-club transition-all duration-300 hover:-translate-y-2">
       <div className="p-6 flex flex-col items-center text-center space-y-4">
         <Link to={`/club/${club.id}`} className="block">
-          <div className="w-24 h-24 rounded-full bg-gradient-hero flex items-center justify-center text-5xl shadow-md group-hover:scale-110 transition-transform duration-300 cursor-pointer">
-            {club.logo}
+          <div className="w-24 h-24 rounded-full bg-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300 cursor-pointer overflow-hidden border-4 border-white">
+            {isImageLogo ? (
+              <img
+                src={`/src/assets/clubs/${club.logo}`}
+                alt={club.name}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <span className="text-5xl">{club.logo}</span>
+            )}
           </div>
         </Link>
         

@@ -4,7 +4,8 @@ import ClubCard from '@/components/ClubCard';
 import EventCard from '@/components/EventCard';
 import RecruitmentCard from '@/components/RecruitmentCard';
 import { Button } from '@/components/ui/button';
-import { Calendar, Users, LogIn } from 'lucide-react';
+import { Calendar, Users, LogIn, Settings } from 'lucide-react';
+import cbitLogo from '@/assets/cbit-logo.jpg';
 
 const Index = () => {
   const { clubs, events, recruitments, isAdmin, logout } = useApp();
@@ -20,35 +21,46 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-hero text-white py-20 px-4">
-        <div className="absolute top-4 right-4">
-          {isAdmin ? (
-            <div className="flex gap-2">
-              <Link to="/admin/dashboard">
-                <Button variant="secondary" size="sm">
-                  Dashboard
+      {/* Navigation Bar with College Logo */}
+      <nav className="bg-white shadow-md sticky top-0 z-50">
+        <div className="container mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <img src={cbitLogo} alt="CBIT Logo" className="h-12 w-12 object-contain" />
+            <div>
+              <h1 className="text-lg font-bold text-primary">CBIT Connect</h1>
+              <p className="text-xs text-muted-foreground">Clubs & Events</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            {isAdmin ? (
+              <>
+                <Link to="/admin/dashboard">
+                  <Button variant="outline" size="sm">
+                    <Settings className="w-4 h-4 mr-2" />
+                    Dashboard
+                  </Button>
+                </Link>
+                <Button variant="outline" size="sm" onClick={logout}>
+                  Logout
+                </Button>
+              </>
+            ) : (
+              <Link to="/admin/login">
+                <Button variant="outline" size="sm">
+                  <LogIn className="w-4 h-4 mr-2" />
+                  Admin Login
                 </Button>
               </Link>
-              <Button variant="secondary" size="sm" onClick={logout}>
-                Logout
-              </Button>
-            </div>
-          ) : (
-            <Link to="/admin/login">
-              <Button variant="secondary" size="sm">
-                <LogIn className="w-4 h-4 mr-2" />
-                Admin Login
-              </Button>
-            </Link>
-          )}
+            )}
+          </div>
         </div>
+      </nav>
 
+      {/* Hero Section */}
+      <section className="relative bg-gradient-hero text-white py-20 px-4">
         <div className="container mx-auto max-w-6xl text-center space-y-6">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-            Welcome to
-            <br />
-            CBIT Club & Events
+            Welcome to CBIT Connect: Clubs & Events
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto text-white/90">
             Discover clubs, join events, and be part of something amazing at Chaitanya Bharathi Institute of Technology
@@ -156,7 +168,10 @@ const Index = () => {
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <h3 className="font-bold text-xl mb-4">CBIT Club & Events</h3>
+              <div className="flex items-center gap-3 mb-4">
+                <img src={cbitLogo} alt="CBIT Logo" className="h-10 w-10 object-contain opacity-80" />
+                <h3 className="font-bold text-xl">CBIT Connect</h3>
+              </div>
               <p className="text-white/80 text-sm">
                 Chaitanya Bharathi Institute of Technology - Empowering students through clubs and events
               </p>
@@ -182,7 +197,7 @@ const Index = () => {
           </div>
 
           <div className="border-t border-white/20 mt-8 pt-8 text-center text-sm text-white/60">
-            <p>&copy; {new Date().getFullYear()} CBIT Club & Events. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} CBIT Connect: Clubs & Events. All rights reserved.</p>
           </div>
         </div>
       </footer>

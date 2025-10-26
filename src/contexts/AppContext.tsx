@@ -19,6 +19,19 @@ export interface Event {
   posterUrl: string;
   registrationUrl: string;
   certificatesUrl?: string;
+  status?: 'Upcoming' | 'Completed' | 'Postponed' | 'Preponed';
+  registrations?: EventRegistration[];
+}
+
+export interface EventRegistration {
+  id: string;
+  eventId: string;
+  name: string;
+  rollNumber: string;
+  year: string;
+  section: string;
+  attended?: boolean;
+  registeredAt: string;
 }
 
 export interface Recruitment {
@@ -52,6 +65,8 @@ interface AppContextType {
   addRecruitment: (recruitment: Omit<Recruitment, 'id'>) => void;
   addApplication: (application: Omit<Application, 'id'>) => void;
   updateEvent: (id: string, certificatesUrl: string) => void;
+  updateEventStatus: (id: string, status: Event['status']) => void;
+  updateEventRegistrations: (eventId: string, registrations: EventRegistration[]) => void;
   isAdmin: boolean;
   login: (username: string, password: string) => boolean;
   logout: () => void;
@@ -67,63 +82,77 @@ const STORAGE_KEYS = {
   IS_ADMIN: 'cbit_is_admin',
 };
 
-// Initial club data
+// Initial club data - updated with actual club logos
 const initialClubs: Club[] = [
   {
     id: '1',
-    name: 'Tech Club',
-    description: 'Explore the latest in technology, coding competitions, and hackathons.',
-    logo: '💻',
-    contacts: [{ name: 'Admin', phone: '+91 1234567890', email: 'tech@cbit.ac.in' }],
+    name: 'United Dance Crew',
+    description: 'Move to the rhythm with various dance forms and performances.',
+    logo: 'United_Dance_Crew.jpg',
+    contacts: [{ name: 'Admin', phone: '+91 1234567890', email: 'udc@cbit.ac.in' }],
   },
   {
     id: '2',
-    name: 'Literary Club',
-    description: 'Celebrate literature through debates, poetry, and creative writing.',
-    logo: '📚',
-    contacts: [{ name: 'Admin', phone: '+91 1234567891', email: 'literary@cbit.ac.in' }],
+    name: 'CBIT NSS',
+    description: 'National Service Scheme - Make a difference through community service.',
+    logo: 'CBIT_NSS.jpg',
+    contacts: [{ name: 'Admin', phone: '+91 1234567891', email: 'nss@cbit.ac.in' }],
   },
   {
     id: '3',
-    name: 'Music Club',
-    description: 'Express yourself through music, performances, and jam sessions.',
-    logo: '🎵',
-    contacts: [{ name: 'Admin', phone: '+91 1234567892', email: 'music@cbit.ac.in' }],
+    name: 'CBIT Open Source Community',
+    description: 'Explore open source technologies and contribute to the community.',
+    logo: 'CBIT_Open_Source_Community.jpg',
+    contacts: [{ name: 'Admin', phone: '+91 1234567892', email: 'cosc@cbit.ac.in' }],
   },
   {
     id: '4',
-    name: 'Photography Club',
-    description: 'Capture moments and learn the art of photography.',
-    logo: '📷',
-    contacts: [{ name: 'Admin', phone: '+91 1234567893', email: 'photo@cbit.ac.in' }],
+    name: 'CBIT Spandana Club',
+    description: 'Multi-disciplinary club promoting various arts and cultural activities.',
+    logo: 'CBIT_Spandana_Club.jpg',
+    contacts: [{ name: 'Admin', phone: '+91 1234567893', email: 'spandana@cbit.ac.in' }],
   },
   {
     id: '5',
-    name: 'Dance Club',
-    description: 'Move to the rhythm with various dance forms and performances.',
-    logo: '💃',
-    contacts: [{ name: 'Admin', phone: '+91 1234567894', email: 'dance@cbit.ac.in' }],
+    name: 'Chaaya - The Film Club',
+    description: 'Explore cinema, filmmaking, and visual storytelling.',
+    logo: 'Chaaya_-_The_Film_Club.jpg',
+    contacts: [{ name: 'Admin', phone: '+91 1234567894', email: 'chaaya@cbit.ac.in' }],
   },
   {
     id: '6',
-    name: 'Innovation Club',
-    description: 'Foster innovation and entrepreneurship among students.',
-    logo: '💡',
-    contacts: [{ name: 'Admin', phone: '+91 1234567895', email: 'innovation@cbit.ac.in' }],
+    name: 'Chaitanya Geethi',
+    description: 'Express yourself through music, vocals, and performances.',
+    logo: 'Chaitanya_Geethi.jpg',
+    contacts: [{ name: 'Admin', phone: '+91 1234567895', email: 'geethi@cbit.ac.in' }],
   },
   {
     id: '7',
-    name: 'Social Service Club',
-    description: 'Make a difference through community service and social initiatives.',
-    logo: '🤝',
-    contacts: [{ name: 'Admin', phone: '+91 1234567896', email: 'social@cbit.ac.in' }],
+    name: 'Chaitanya Kreeda',
+    description: 'Promote sports, fitness, and athletic excellence.',
+    logo: 'Chaitanya_Kreeda.jpg',
+    contacts: [{ name: 'Admin', phone: '+91 1234567896', email: 'kreeda@cbit.ac.in' }],
   },
   {
     id: '8',
-    name: 'Debate & Quiz CLub',
-    description: 'Sharpen your mind with debates, quizzes, and intellectual discussions.',
-    logo: '🎯',
-    contacts: [{ name: 'Admin', phone: '+91 1234567897', email: 'debate@cbit.ac.in' }],
+    name: 'Chaitanya Samskruthi',
+    description: 'Celebrate culture, literature, and traditional arts.',
+    logo: 'Chaitanya_Samskruthi.jpg',
+    contacts: [{ name: 'Admin', phone: '+91 1234567897', email: 'samskruthi@cbit.ac.in' }],
+  },
+  {
+    id: '9',
+    name: 'Chaitanya Vaadya',
+    description: 'Instrumental music club fostering musical talent.',
+    logo: 'Chaitanya_Vaadya.jpg',
+    contacts: [{ name: 'Admin', phone: '+91 1234567898', email: 'vaadya@cbit.ac.in' }],
+  },
+  {
+    id: '10',
+    name: 'IEEE CBIT',
+    description: 'Institute of Electrical and Electronics Engineers student chapter.',
+    logo: 'IEEE-CBIT.jpg',
+    contacts: [{ name: 'Admin', phone: '+91 1234567899', email: 'ieee@cbit.ac.in' }],
   },
 ];
 
@@ -178,7 +207,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const addEvent = (event: Omit<Event, 'id'>) => {
-    const newEvent = { ...event, id: Date.now().toString() };
+    const newEvent = { 
+      ...event, 
+      id: Date.now().toString(),
+      status: 'Upcoming' as const,
+      registrations: []
+    };
     setEvents((prev) => [...prev, newEvent]);
   };
 
@@ -199,6 +233,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const updateEvent = (id: string, certificatesUrl: string) => {
     setEvents((prev) =>
       prev.map((event) => (event.id === id ? { ...event, certificatesUrl } : event))
+    );
+  };
+
+  const updateEventStatus = (id: string, status: Event['status']) => {
+    setEvents((prev) =>
+      prev.map((event) => (event.id === id ? { ...event, status } : event))
+    );
+  };
+
+  const updateEventRegistrations = (eventId: string, registrations: EventRegistration[]) => {
+    setEvents((prev) =>
+      prev.map((event) => (event.id === eventId ? { ...event, registrations } : event))
     );
   };
 
@@ -227,6 +273,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addRecruitment,
         addApplication,
         updateEvent,
+        updateEventStatus,
+        updateEventRegistrations,
         isAdmin,
         login,
         logout,

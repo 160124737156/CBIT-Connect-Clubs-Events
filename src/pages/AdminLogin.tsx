@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Card } from '@/components/ui/card';
 import { ArrowLeft, Lock, User } from 'lucide-react';
 import { toast } from 'sonner';
+import cbitLogo from '@/assets/cbit-logo.jpg';
 
 const AdminLogin = () => {
   const navigate = useNavigate();
@@ -56,8 +57,9 @@ const AdminLogin = () => {
 
         <Card className="p-8 shadow-lg">
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-gradient-hero rounded-full flex items-center justify-center mx-auto mb-4">
-              <Lock className="w-8 h-8 text-white" />
+            {/* College Logo */}
+            <div className="flex justify-center mb-4">
+              <img src={cbitLogo} alt="CBIT Logo" className="h-20 w-20 object-contain" />
             </div>
             <h1 className="text-3xl font-bold text-foreground mb-2">Admin Login</h1>
             <p className="text-muted-foreground">Sign in to manage clubs and events</p>

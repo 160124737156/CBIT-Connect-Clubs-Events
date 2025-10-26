@@ -17,7 +17,7 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 220 26% 14%;
 
-    --primary: 217 91% 60%;
+    --primary: 222 64% 39%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 210 40% 96%;
@@ -26,7 +26,7 @@ All colors MUST be HSL.
     --muted: 210 40% 96%;
     --muted-foreground: 215 16% 47%;
 
-    --accent: 217 91% 60%;
+    --accent: 222 64% 39%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -38,19 +38,19 @@ All colors MUST be HSL.
 
     --radius: 0.75rem;
 
-    /* Custom Design Tokens */
-    --primary-dark: 217 91% 50%;
-    --primary-light: 217 91% 70%;
+    /* Custom Design Tokens - Updated to royal blue rgb(36, 76, 163) */
+    --primary-dark: 222 64% 30%;
+    --primary-light: 222 64% 50%;
     --navy: 220 70% 15%;
     --navy-light: 220 50% 25%;
     
-    --gradient-hero: linear-gradient(135deg, hsl(217 91% 60%), hsl(217 91% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(222 64% 39%), hsl(222 64% 30%));
     --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 40% 98%));
     
-    --shadow-sm: 0 2px 8px hsl(217 91% 60% / 0.1);
-    --shadow-md: 0 4px 16px hsl(217 91% 60% / 0.15);
-    --shadow-lg: 0 8px 24px hsl(217 91% 60% / 0.2);
-    --shadow-club: 0 4px 12px hsl(217 91% 60% / 0.25);
+    --shadow-sm: 0 2px 8px hsl(222 64% 39% / 0.1);
+    --shadow-md: 0 4px 16px hsl(222 64% 39% / 0.15);
+    --shadow-lg: 0 8px 24px hsl(222 64% 39% / 0.2);
+    --shadow-club: 0 4px 12px hsl(222 64% 39% / 0.25);
     
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
@@ -66,7 +66,7 @@ All colors MUST be HSL.
     --popover: 220 26% 18%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 217 91% 60%;
+    --primary: 222 64% 39%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 220 26% 25%;
@@ -75,7 +75,7 @@ All colors MUST be HSL.
     --muted: 220 26% 25%;
     --muted-foreground: 215 20% 65%;
 
-    --accent: 217 91% 60%;
+    --accent: 222 64% 39%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 63% 31%;
