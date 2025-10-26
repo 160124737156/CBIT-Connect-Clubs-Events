@@ -6,34 +6,33 @@ import RecruitmentCard from '@/components/RecruitmentCard';
 import { Button } from '@/components/ui/button';
 import { Calendar, Users, LogIn, Settings } from 'lucide-react';
 import cbitLogo from '@/assets/cbit-logo.jpg';
-
 const Index = () => {
-  const { clubs, events, recruitments, isAdmin, logout } = useApp();
+  const {
+    clubs,
+    events,
+    recruitments,
+    isAdmin,
+    logout
+  } = useApp();
 
   // Get upcoming events (sorted by date)
-  const upcomingEvents = events
-    .filter((event) => new Date(event.date) >= new Date())
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
-    .slice(0, 6);
+  const upcomingEvents = events.filter(event => new Date(event.date) >= new Date()).sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()).slice(0, 6);
 
   // Get active recruitments
-  const activeRecruitments = recruitments.filter((r) => r.isActive).slice(0, 4);
-
-  return (
-    <div className="min-h-screen bg-background">
+  const activeRecruitments = recruitments.filter(r => r.isActive).slice(0, 4);
+  return <div className="min-h-screen bg-background">
       {/* Navigation Bar with College Logo */}
       <nav className="bg-white shadow-md sticky top-0 z-50">
         <div className="container mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src={cbitLogo} alt="CBIT Logo" className="h-12 w-12 object-contain" />
+            
             <div>
               <h1 className="text-lg font-bold text-primary">CBIT Connect</h1>
               <p className="text-xs text-muted-foreground">Clubs & Events</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            {isAdmin ? (
-              <>
+            {isAdmin ? <>
                 <Link to="/admin/dashboard">
                   <Button variant="outline" size="sm">
                     <Settings className="w-4 h-4 mr-2" />
@@ -43,15 +42,12 @@ const Index = () => {
                 <Button variant="outline" size="sm" onClick={logout}>
                   Logout
                 </Button>
-              </>
-            ) : (
-              <Link to="/admin/login">
+              </> : <Link to="/admin/login">
                 <Button variant="outline" size="sm">
                   <LogIn className="w-4 h-4 mr-2" />
                   Admin Login
                 </Button>
-              </Link>
-            )}
+              </Link>}
           </div>
         </div>
       </nav>
@@ -95,16 +91,13 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {clubs.map((club) => (
-              <ClubCard key={club.id} club={club} />
-            ))}
+            {clubs.map(club => <ClubCard key={club.id} club={club} />)}
           </div>
         </div>
       </section>
 
       {/* Upcoming Events Section */}
-      {upcomingEvents.length > 0 && (
-        <section id="events" className="py-16 px-4 bg-muted/30">
+      {upcomingEvents.length > 0 && <section id="events" className="py-16 px-4 bg-muted/30">
           <div className="container mx-auto max-w-6xl">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
@@ -116,17 +109,13 @@ const Index = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {upcomingEvents.map((event) => (
-                <EventCard key={event.id} event={event} showCertificates />
-              ))}
+              {upcomingEvents.map(event => <EventCard key={event.id} event={event} showCertificates />)}
             </div>
           </div>
-        </section>
-      )}
+        </section>}
 
       {/* Recruitment Opportunities Section */}
-      {activeRecruitments.length > 0 && (
-        <section className="py-16 px-4">
+      {activeRecruitments.length > 0 && <section className="py-16 px-4">
           <div className="container mx-auto max-w-6xl">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
@@ -138,13 +127,10 @@ const Index = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {activeRecruitments.map((recruitment) => (
-                <RecruitmentCard key={recruitment.id} recruitment={recruitment} />
-              ))}
+              {activeRecruitments.map(recruitment => <RecruitmentCard key={recruitment.id} recruitment={recruitment} />)}
             </div>
           </div>
-        </section>
-      )}
+        </section>}
 
       {/* Call to Action */}
       <section className="py-16 px-4 bg-gradient-hero text-white">
@@ -201,8 +187,6 @@ const Index = () => {
           </div>
         </div>
       </footer>
-    </div>
-  );
+    </div>;
 };
-
 export default Index;
