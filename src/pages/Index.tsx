@@ -155,7 +155,7 @@ const Index = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <img src={cbitLogo} alt="CBIT Logo" className="h-10 w-10 object-contain opacity-80" />
+                
                 <h3 className="font-bold text-xl">CBIT Connect</h3>
               </div>
               <p className="text-white/80 text-sm">
