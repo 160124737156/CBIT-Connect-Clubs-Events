@@ -179,7 +179,7 @@ const AdminDashboard = () => {
                       <SelectContent>
                         {clubs.map((club) => (
                           <SelectItem key={club.id} value={club.id}>
-                            {club.logo} {club.name}
+                            {club.name}
                           </SelectItem>
                         ))}
                       </SelectContent>
